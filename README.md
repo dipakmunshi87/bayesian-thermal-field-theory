@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/dipakmunshi87/bayesian-thermal-field-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/dipakmunshi87/bayesian-thermal-field-theory/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Code style: ruff](https://img.shields.io/badge/lint-ruff-261230.svg)](https://github.com/astral-sh/ruff)
 
 **Bayesian inference of a field — treated as a thermal field theory.** This is
