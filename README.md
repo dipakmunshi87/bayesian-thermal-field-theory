@@ -123,10 +123,9 @@ repository — see [`CITATION.cff`](CITATION.cff).
 ## Acknowledgements
 
 This software and the accompanying notes were developed while the author was
-supported by a research grant at **Imperial College London** *[grant name /
-reference number]*. Many of the examples and benchmarks were developed and
-tested on the **Imperial College London high-performance computing (HPC)
-facility**.
+supported by a research grant at **Imperial College London**. Many of the
+examples and benchmarks were developed and tested on the **Imperial College
+London high-performance computing (HPC) facility**.
 
 ## License
 
