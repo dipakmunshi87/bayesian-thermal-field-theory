@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thermalbayes"
+version = "0.2.0"
+description = "Bayesian inference of a field as a thermal field theory: Wiener filtering, evidence, empirical Bayes and Langevin sampling in 1-D/2-D/3-D, with a pluggable NumPy/JAX/PyTorch backend."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Dipak Munshi" }]
+keywords = [
+  "bayesian-inference",
+  "wiener-filter",
+  "gaussian-random-field",
+  "field-theory",
+  "langevin",
+  "phi4",
+  "cosmology",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+jax = ["jax>=0.4.20"]
+torch = ["torch>=2.1"]
+test = ["pytest>=7.0", "pytest-cov>=4.0"]
+dev = ["thermalbayes[plot,test]", "ruff>=0.5", "mypy>=1.8", "pre-commit>=3.5"]
+
+[project.urls]
+Homepage = "https://github.com/dipakmunshi87/bayesian-thermal-field-theory"
+Notes = "https://dipakmunshi87.github.io/bayesian-thermal-field-theory-share.html"
+
+[project.scripts]
+thermalbayes-demo = "thermalbayes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: marks slower stochastic/statistical tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SLF", "NPY"]
+ignore = ["E741", "B905"]  # B905: zip(strict=) not required (NumPy arrays of equal length)
+
+[tool.mypy]
+packages = ["thermalbayes"]
+mypy_path = "src"
+strict = false
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+follow_imports = "silent"

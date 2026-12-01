@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>thermalbayes: code overview</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{background:#ffffff;color:#1a2230;font:19px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 28px 80px;}
+h1{font-size:2.1rem;color:#2b4c7e;border-bottom:3px solid #e3e8ee;padding-bottom:.25em;margin-top:1.4em;}
+h2{font-size:1.55rem;color:#b0243a;border-bottom:1px solid #e3e8ee;padding-bottom:.2em;margin-top:1.6em;}
+h3{font-size:1.25rem;color:#2b4c7e;margin-top:1.4em;}
+p,li{font-size:1.06rem;}
+a{color:#2b4c7e;}
+code{background:#f4f7fb;color:#b0243a;padding:2px 6px;border-radius:5px;font-size:.95em;font-family:"SF Mono",Menlo,Consolas,monospace;}
+pre{background:#f4f7fb;border:1px solid #e3e8ee;border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:1rem;line-height:1.55;}
+pre code{background:none;color:#1a2230;padding:0;}
+table{border-collapse:collapse;width:100%;margin:1.3em 0;font-size:1rem;}
+th,td{border:1px solid #d9dee6;padding:9px 13px;text-align:left;vertical-align:top;}
+th{background:#f4f7fb;color:#2b4c7e;}
+blockquote{border-left:4px solid #c7d4e6;margin:1.2em 0;padding:.4em 1.2em;background:#f8fafc;color:#44506a;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">thermalbayes: code overview</h1>
+</header>
+<h1 id="code-overview-dependencies">Code overview &amp;
+dependencies</h1>
+<p>This document explains every source file, what it provides, and
+exactly what it depends on — both external packages and other modules in
+the package.</p>
+<h2 id="dependencies-at-a-glance">Dependencies at a glance</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Packages</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Runtime (required)</strong></td>
+<td><code>numpy &gt;= 1.23</code></td>
+<td><code>&gt;= 3.10</code></td>
+</tr>
+<tr class="even">
+<td><strong>Plotting (optional)</strong></td>
+<td><code>matplotlib &gt;= 3.6</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>JAX backend (optional)</strong></td>
+<td><code>jax &gt;= 0.4.20</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>PyTorch backend (optional)</strong></td>
+<td><code>torch &gt;= 2.1</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>Tests</strong></td>
+<td><code>pytest &gt;= 7.0</code>,
+<code>pytest-cov &gt;= 4.0</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>Dev / quality</strong></td>
+<td><code>ruff &gt;= 0.5</code>, <code>mypy &gt;= 1.8</code>,
+<code>pre-commit &gt;= 3.5</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>Build</strong></td>
+<td><code>setuptools &gt;= 68</code>, <code>wheel</code>,
+<code>build</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Install profiles (declared in <code>pyproject.toml</code>):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> .            <span class="co"># numpy only — the full numerical core works</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> <span class="st">&quot;.[plot]&quot;</span>    <span class="co"># + matplotlib, for the plotting helpers and examples&#39; --plot</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> <span class="st">&quot;.[test]&quot;</span>    <span class="co"># + pytest, pytest-cov</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> <span class="st">&quot;.[dev]&quot;</span>     <span class="co"># everything above + ruff, mypy, pre-commit</span></span></code></pre></div>
+<p><strong>Key point:</strong> the entire numerical core (grids,
+covariances, solvers, inference, Langevin sampling) needs <strong>only
+NumPy</strong>. <code>matplotlib</code> is imported <em>lazily</em>
+inside <code>plotting.py</code>, so importing <code>thermalbayes</code>
+never requires it; you only need it to draw figures.</p>
+<h2 id="package-layout">Package layout</h2>
+<pre><code>src/thermalbayes/
+    __init__.py     public API and version
+    backend.py      pluggable NumPy / JAX / PyTorch array backend
+    grids.py        periodic 1-D/2-D/3-D lattices and their Fourier structure
+    spectra.py      power spectra (kernels + power-law)
+    operators.py    FFT-diagonal covariance and posterior-precision operators
+    solvers.py      conjugate-gradient linear solver
+    inference.py    Wiener filter, evidence, empirical Bayes
+    langevin.py     phi^4 field theory + Langevin (MALA) sampler
+    plotting.py     physics figures (lazy matplotlib)
+    cli.py          `thermalbayes-demo` command-line entry point</code></pre>
+<h2 id="mapping-to-the-notes-chapter-references">Mapping to the notes
+(chapter references)</h2>
+<p>Each piece of code implements a specific part of the notes
+<em>Bayesian statistics and thermal field theory</em>. Chapter numbers
+below refer to that document.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Notes chapter(s)</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>grids.py</code>, <code>spectra.py</code></td>
+<td><strong>1</strong></td>
+<td>From a parameter to a field (what the “data” and “field” are)</td>
+</tr>
+<tr class="even">
+<td><code>operators.StationaryCovariance</code>,
+<code>power_spectrum</code></td>
+<td><strong>1, 3</strong></td>
+<td>the field prior; the propagator / two-point function</td>
+</tr>
+<tr class="odd">
+<td><code>inference.posterior_mean</code></td>
+<td><strong>3</strong></td>
+<td>The free field and the Wiener filter</td>
+</tr>
+<tr class="even">
+<td><code>solvers.conjugate_gradient</code></td>
+<td><strong>3</strong></td>
+<td>solving the Wiener system matrix-free</td>
+</tr>
+<tr class="odd">
+<td><code>inference.log_evidence</code></td>
+<td><strong>2, 6</strong></td>
+<td>the partition function is the evidence; saddle point / Occam
+factor</td>
+</tr>
+<tr class="even">
+<td><code>inference.estimate_amplitude</code></td>
+<td><strong>2, 4</strong></td>
+<td>evidence maximisation (empirical Bayes); temperature as a tempering
+parameter</td>
+</tr>
+<tr class="odd">
+<td><code>operators.StationaryCovariance.scaled</code></td>
+<td><strong>4</strong></td>
+<td>tempering / coupling rescaling</td>
+</tr>
+<tr class="even">
+<td><code>langevin.ScalarFieldTheory</code></td>
+<td><strong>7</strong></td>
+<td>Interactions: non-Gaussian priors, the end of the Wiener filter</td>
+</tr>
+<tr class="odd">
+<td><code>langevin.LangevinSampler</code> (MALA)</td>
+<td><strong>7, 26</strong></td>
+<td>sampling <code>e^{−S}</code>; SGLD / posterior sampling</td>
+</tr>
+<tr class="even">
+<td><code>langevin.scan_magnetisation</code></td>
+<td><strong>8, 10, 11</strong></td>
+<td>spontaneous symmetry breaking (2nd-order transition); hard phase;
+metastability</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Notes chapter(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>example_1d_wiener.py</code></td>
+<td><strong>2, 3, 4</strong></td>
+</tr>
+<tr class="even">
+<td><code>example_2d_inpainting.py</code></td>
+<td><strong>3</strong></td>
+</tr>
+<tr class="odd">
+<td><code>example_3d_density.py</code></td>
+<td><strong>1, 3</strong></td>
+</tr>
+<tr class="even">
+<td><code>example_phi4_phase_transition.py</code></td>
+<td><strong>7, 8, 10</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="module-by-module">Module by module</h2>
+<h3 id="backend.py-the-array-backend"><code>backend.py</code> — the
+array backend</h3>
+<p>Defines a small :class:<code>Backend</code> interface (FFTs,
+elementwise ops, reductions, noise) implemented for NumPy, JAX and
+PyTorch, plus <code>set_backend</code>/<code>get_backend</code>,
+<code>available_backends</code> and <code>to_numpy</code>. All three
+force float64 for cross-backend parity, and random noise is generated in
+NumPy then moved to the backend so results are reproducible regardless
+of device. Selected via <code>set_backend(...)</code> or the
+<code>THERMALBAYES_BACKEND</code> environment variable. -
+<strong>External deps:</strong> numpy; jax or torch only if that backend
+is selected. - <strong>Internal deps:</strong> none. - <strong>Public
+API:</strong> <code>set_backend</code>, <code>get_backend</code>,
+<code>available_backends</code>, <code>to_numpy</code>,
+<code>Backend</code>.</p>
+<h3 id="grids.py-lattice"><code>grids.py</code> —
+<code>Lattice</code></h3>
+<p>The foundation everything else is written against. A
+<code>Lattice</code> holds the grid <code>shape</code> (1-, 2- or
+3-tuple) and physical <code>box_size</code>, and exposes the Fourier
+structure: <code>wavenumbers</code>, <code>k_squared</code>, and
+<code>ring_distance</code> (torus distance from the origin). Making the
+rest of the code depend on <code>Lattice</code> rather than on a fixed
+dimension is what makes the package dimension-agnostic. -
+<strong>External deps:</strong> numpy. - <strong>Internal deps:</strong>
+none. - <strong>Public API:</strong> <code>Lattice</code>.</p>
+<h3 id="spectra.py-power-spectra"><code>spectra.py</code> — power
+spectra</h3>
+<p>Turns a physical description of a stationary field into the array of
+Fourier eigenvalues (the power spectrum) that a covariance needs. Two
+routes: <code>kernel_spectrum</code> (from a real-space
+<code>Kernel</code>: squared-exponential, exponential, Matérn-3/2 — via
+the FFT of the kernel) and <code>power_law_spectrum</code> (a direct,
+cosmology-style red spectrum <code>P(k)</code>). - <strong>External
+deps:</strong> numpy. - <strong>Internal deps:</strong>
+<code>grids.Lattice</code>. - <strong>Public API:</strong>
+<code>Kernel</code>, <code>kernel_spectrum</code>,
+<code>power_law_spectrum</code>.</p>
+<h3 id="operators.py-linear-operators"><code>operators.py</code> —
+linear operators</h3>
+<p>Defines the abstract <code>LinearOperator</code> (symmetric, callable
+via <code>op @ field</code>) and two concrete ones.
+<code>StationaryCovariance</code> represents <code>C</code> by its power
+spectrum and applies <code>C</code>, <code>C⁻¹</code>,
+<code>C^{±1/2}</code> with FFTs (plus a dense fallback, for tests).
+<code>PosteriorPrecision</code> is <code>Σ⁻¹ = C⁻¹ + W</code> with a
+diagonal data weight <code>W</code>, and offers a Jacobi preconditioner.
+- <strong>External deps:</strong> numpy. - <strong>Internal
+deps:</strong> <code>grids.Lattice</code>. - <strong>Public
+API:</strong> <code>LinearOperator</code>,
+<code>StationaryCovariance</code>, <code>PosteriorPrecision</code>.</p>
+<h3 id="solvers.py-conjugate-gradient"><code>solvers.py</code> —
+conjugate gradient</h3>
+<p>A dimension-agnostic, preconditioned conjugate-gradient routine that
+solves <code>A x = b</code> for any symmetric positive-definite
+<code>LinearOperator</code>, operating directly on fields. Returns a
+<code>CGResult</code> (iterations, residual, converged) and raises
+<code>ConvergenceError</code> on failure. - <strong>External
+deps:</strong> numpy. - <strong>Internal deps:</strong>
+<code>operators.LinearOperator</code>. - <strong>Public API:</strong>
+<code>conjugate_gradient</code>, <code>CGResult</code>,
+<code>ConvergenceError</code>.</p>
+<h3 id="inference.py-fieldinference"><code>inference.py</code> —
+<code>FieldInference</code></h3>
+<p>The Gaussian inference problem <code>d = R s + n</code> and its
+posterior. Provides <code>posterior_mean</code> (the Wiener filter, by
+conjugate gradient), <code>posterior_sample</code> (exact draws from
+<code>N(m, Σ)</code>), <code>log_evidence</code> (closed-form spectral
+when fully observed, dense otherwise), and
+<code>estimate_amplitude</code> (empirical-Bayes hyper-parameter via
+evidence maximisation). - <strong>External deps:</strong> numpy. -
+<strong>Internal deps:</strong> <code>operators</code>,
+<code>solvers</code>. - <strong>Public API:</strong>
+<code>FieldInference</code>.</p>
+<h3 id="langevin.py-interacting-field-theory"><code>langevin.py</code> —
+interacting field theory</h3>
+<p>The non-Gaussian story. <code>ScalarFieldTheory</code> defines the
+lattice <code>φ⁴</code> action and its gradient (force);
+<code>LangevinSampler</code> samples <code>e^{−S[φ]}</code> by
+Metropolis-adjusted Langevin dynamics (MALA);
+<code>scan_magnetisation</code> sweeps the mass-squared to map the phase
+transition (order parameter + susceptibility). - <strong>External
+deps:</strong> numpy. - <strong>Internal deps:</strong>
+<code>grids.Lattice</code>. - <strong>Public API:</strong>
+<code>ScalarFieldTheory</code>, <code>LangevinSampler</code>,
+<code>SamplerDiagnostics</code>, <code>scan_magnetisation</code>.</p>
+<h3 id="plotting.py-figures"><code>plotting.py</code> — figures</h3>
+<p>Three physics-explaining plots: 1-D reconstruction with uncertainty
+band, 2-D inpainting panels, and the φ⁴ phase-transition curve.
+<code>matplotlib</code> is imported lazily, so this is the
+<strong>only</strong> module with an optional dependency. -
+<strong>External deps:</strong> numpy; matplotlib (lazy, optional — the
+<code>plot</code> extra). - <strong>Internal deps:</strong> none (takes
+plain arrays / dicts). - <strong>Public API:</strong>
+<code>plot_1d_reconstruction</code>, <code>plot_2d_inpainting</code>,
+<code>plot_phase_transition</code>.</p>
+<h3 id="cli.py-command-line"><code>cli.py</code> — command line</h3>
+<p>Implements the <code>thermalbayes-demo</code> console script
+(<code>1d</code>, <code>2d</code>, <code>phi4</code> subcommands with
+<code>--plot</code>). Wires the core modules together for a quick run. -
+<strong>External deps:</strong> numpy; matplotlib only if
+<code>--plot</code> is used. - <strong>Internal deps:</strong>
+<code>grids</code>, <code>spectra</code>, <code>operators</code>,
+<code>inference</code>, <code>langevin</code>,
+<code>plotting</code>.</p>
+<h3 id="init__.py-public-api"><code>__init__.py</code> — public API</h3>
+<p>Re-exports the names above and sets <code>__version__</code>.
+Importing this pulls in only the NumPy-dependent modules (not
+matplotlib).</p>
+<h2 id="internal-dependency-graph">Internal dependency graph</h2>
+<pre><code>grids ──┬──────────────► spectra
+        ├──► operators ──► solvers ──► inference
+        └──► langevin
+plotting (standalone; arrays in, figure out)
+cli ──► (everything)</code></pre>
+<p>No cycles; <code>grids</code> is the only module with no internal
+dependencies.</p>
+<h2 id="tests-tests-and-what-they-cover">Tests (<code>tests/</code>) and
+what they cover</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>test file</th>
+<th>validates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>test_grids.py</code></td>
+<td>lattice shapes, spacing, ring distance, <code>k²</code>, input
+validation</td>
+</tr>
+<tr class="even">
+<td><code>test_spectra.py</code></td>
+<td>kernel correlations, non-negative spectra, red power law</td>
+</tr>
+<tr class="odd">
+<td><code>test_operators.py</code></td>
+<td>FFT operators vs <strong>dense</strong> linear algebra; SPD;
+sampling covariance</td>
+</tr>
+<tr class="even">
+<td><code>test_solvers.py</code></td>
+<td>CG solves SPD systems; preconditioner helps; non-convergence
+raises</td>
+</tr>
+<tr class="odd">
+<td><code>test_inference.py</code></td>
+<td>posterior mean vs dense Wiener; sample mean; spectral vs dense
+evidence; amplitude recovery</td>
+</tr>
+<tr class="even">
+<td><code>test_langevin.py</code></td>
+<td>action-gradient consistency (finite difference); free-field
+variance; MALA acceptance; phase-transition trend</td>
+</tr>
+</tbody>
+</table>
+<p>Run them with <code>pytest</code>; doctests in the modules run with
+<code>pytest --doctest-modules src/thermalbayes</code>.</p>
+<h2 id="examples-examples">Examples (<code>examples/</code>)</h2>
+<p>See <a href="../examples/README.md"><code>examples/README.md</code></a> — four
+scripts graded easy → hard (1-D Wiener, 2-D inpainting, 3-D density, φ⁴
+phase transition), each with a <code>--plot</code> option and a rendered
+figure in <a href="figures"><code>docs/figures/</code></a>.</p>
+</body>
+</html>

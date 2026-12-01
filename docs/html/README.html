@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>thermalbayes: README</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body{background:#ffffff;color:#1a2230;font:19px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 28px 80px;}
+h1{font-size:2.1rem;color:#2b4c7e;border-bottom:3px solid #e3e8ee;padding-bottom:.25em;margin-top:1.4em;}
+h2{font-size:1.55rem;color:#b0243a;border-bottom:1px solid #e3e8ee;padding-bottom:.2em;margin-top:1.6em;}
+h3{font-size:1.25rem;color:#2b4c7e;margin-top:1.4em;}
+p,li{font-size:1.06rem;}
+a{color:#2b4c7e;}
+code{background:#f4f7fb;color:#b0243a;padding:2px 6px;border-radius:5px;font-size:.95em;font-family:"SF Mono",Menlo,Consolas,monospace;}
+pre{background:#f4f7fb;border:1px solid #e3e8ee;border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:1rem;line-height:1.55;}
+pre code{background:none;color:#1a2230;padding:0;}
+table{border-collapse:collapse;width:100%;margin:1.3em 0;font-size:1rem;}
+th,td{border:1px solid #d9dee6;padding:9px 13px;text-align:left;vertical-align:top;}
+th{background:#f4f7fb;color:#2b4c7e;}
+blockquote{border-left:4px solid #c7d4e6;margin:1.2em 0;padding:.4em 1.2em;background:#f8fafc;color:#44506a;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">thermalbayes: README</h1>
+</header>
+<h1 id="thermalbayes">thermalbayes</h1>
+<p><strong>Bayesian inference of a field — treated as a thermal field
+theory.</strong> This is the code companion to the notes <em>Bayesian
+statistics and thermal field theory</em> (<a href="https://dipakmunshi87.github.io/bayesian-thermal-field-theory-share.html">read
+the deck</a>).</p>
+<p>Inferring a field from noisy data is, formally, a (thermal) field
+theory: the prior/posterior is a Boltzmann weight
+<code>e^{−S[φ]}</code>, the evidence is the partition function, and the
+Wiener filter is the classical field. <code>thermalbayes</code>
+implements this with a single <strong>n-dimensional core</strong> that
+runs unchanged in <strong>1-D, 2-D and 3-D</strong>, is fully
+<strong>matrix-free</strong> (every covariance operation is an FFT),
+<strong>unit-tested</strong>, and <strong>CI-checked</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>field theory</th>
+<th>↔︎</th>
+<th>Bayesian inference</th>
+<th>in code</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>free action <code>½ sᵀC⁻¹s</code></td>
+<td>↔︎</td>
+<td>negative log-prior</td>
+<td><code>StationaryCovariance</code></td>
+</tr>
+<tr class="even">
+<td>propagator / 2-pt function</td>
+<td>↔︎</td>
+<td>prior covariance <code>C</code></td>
+<td><code>power_spectrum</code></td>
+</tr>
+<tr class="odd">
+<td>classical field</td>
+<td>↔︎</td>
+<td>posterior mean (Wiener filter)</td>
+<td><code>FieldInference.posterior_mean</code></td>
+</tr>
+<tr class="even">
+<td>partition function <code>Z</code></td>
+<td>↔︎</td>
+<td>evidence <code>p(d)</code></td>
+<td><code>FieldInference.log_evidence</code></td>
+</tr>
+<tr class="odd">
+<td>coupling / temperature</td>
+<td>↔︎</td>
+<td>hyper-parameter</td>
+<td><code>FieldInference.estimate_amplitude</code></td>
+</tr>
+<tr class="even">
+<td>Boltzmann weight <code>e^{−S}</code></td>
+<td>↔︎</td>
+<td>posterior; Langevin MCMC</td>
+<td><code>LangevinSampler</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="install">Install</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> <span class="st">&quot;.[plot]&quot;</span>        <span class="co"># runtime + plotting</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-e</span> <span class="st">&quot;.[dev]&quot;</span>         <span class="co"># + ruff, mypy, pytest, pre-commit</span></span></code></pre></div>
+<p>Runtime needs only <strong>NumPy</strong>. <code>matplotlib</code> is
+an optional extra for the plots. Optional GPU/autodiff backends:
+<code>pip install -e &quot;.[jax]&quot;</code> or <code>&quot;.[torch]&quot;</code>.</p>
+<h2 id="backends-numpy-jax-pytorch">Backends (NumPy / JAX /
+PyTorch)</h2>
+<p>The numerical core runs on a pluggable backend.
+<strong>NumPy</strong> is the default (CPU, zero-dependency);
+<strong>JAX</strong> and <strong>PyTorch</strong> are optional and give
+GPU execution and JIT (<code>jax.jit</code> /
+<code>torch.compile</code>).</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> thermalbayes <span class="im">as</span> tb</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>tb.set_backend(<span class="st">&quot;jax&quot;</span>)     <span class="co"># or &quot;torch&quot;, or &quot;numpy&quot;; or set THERMALBAYES_BACKEND</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tb.available_backends())</span></code></pre></div>
+<p>Results are <strong>identical across backends for the same
+seed</strong> (verified to ~1e-15 in
+<code>tests/test_backends.py</code>): the random white noise is drawn in
+NumPy and moved to the backend, so only the heavy FFT/solve work runs on
+the device. Use <code>tb.to_numpy(field)</code> to bring any result back
+for plotting or saving. Every example and the
+<code>thermalbayes-demo</code> CLI takes
+<code>--backend {numpy,jax,torch}</code>.</p>
+<h2 id="second-tour">60-second tour</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> thermalbayes <span class="im">import</span> Lattice, StationaryCovariance, Kernel, FieldInference</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> thermalbayes.spectra <span class="im">import</span> kernel_spectrum</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>lat <span class="op">=</span> Lattice((<span class="dv">128</span>, <span class="dv">128</span>))                                   <span class="co"># works in 1-D/2-D/3-D</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> StationaryCovariance(lat, kernel_spectrum(lat, Kernel.MATERN32, length_scale<span class="op">=</span><span class="fl">0.06</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> cov.sample(rng)                                     <span class="co"># a prior realisation</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>observed <span class="op">=</span> rng.random(lat.shape) <span class="op">&gt;</span> <span class="fl">0.5</span>                      <span class="co"># 50% missing</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> np.where(observed, truth <span class="op">+</span> <span class="fl">0.15</span> <span class="op">*</span> rng.standard_normal(lat.shape), <span class="fl">0.0</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>problem <span class="op">=</span> FieldInference(cov, noise_variance<span class="op">=</span><span class="fl">0.0225</span>, observed<span class="op">=</span>observed, data<span class="op">=</span>data)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>mean, info <span class="op">=</span> problem.posterior_mean()                       <span class="co"># Wiener filter (matrix-free CG)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>amp <span class="op">=</span> problem.estimate_amplitude()                          <span class="co"># empirical-Bayes hyper-parameter</span></span></code></pre></div>
+<h2 id="examples-easy-hard">Examples (easy → hard)</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 20%" />
+<col style="width: 17%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>file</th>
+<th>dim</th>
+<th>what it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="examples/example_1d_wiener.py"><code>examples/example_1d_wiener.py</code></a></td>
+<td>1-D</td>
+<td>Wiener filter + posterior band + evidence</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="examples/example_2d_inpainting.py"><code>examples/example_2d_inpainting.py</code></a></td>
+<td>2-D</td>
+<td>inpainting a masked, noisy field</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><a href="examples/example_3d_density.py"><code>examples/example_3d_density.py</code></a></td>
+<td>3-D</td>
+<td>density-field reconstruction at scale</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><a href="examples/example_phi4_phase_transition.py"><code>examples/example_phi4_phase_transition.py</code></a></td>
+<td>2-D</td>
+<td><strong>φ⁴</strong> phase transition via Langevin</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/example_1d_wiener.py <span class="at">--plot</span> recon_1d.png</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/example_2d_inpainting.py <span class="at">--n</span> 128 <span class="at">--plot</span> inpaint_2d.png</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/example_3d_density.py <span class="at">--n</span> 64</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> examples/example_phi4_phase_transition.py <span class="at">--n</span> 24 <span class="at">--plot</span> phase.png</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># or the console script:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">thermalbayes-demo</span> 2d <span class="at">--plot</span> inpaint_2d.png</span></code></pre></div>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><a href="docs/code_overview.md"><code>docs/code_overview.md</code></a> —
+every module explained, with its dependencies and the internal
+dependency graph.</li>
+<li><a href="docs/hpc.md"><code>docs/hpc.md</code></a> — running on a
+cluster or laptop (threads, memory, reproducibility).</li>
+<li><a href="examples/README.md"><code>examples/README.md</code></a> —
+the graded examples, with figures.</li>
+</ul>
+<h2 id="testing-quality">Testing &amp; quality</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span>                     <span class="co"># unit tests (cross-validated against dense algebra)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span> <span class="at">--doctest-modules</span> src/thermalbayes</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruff</span> check src tests <span class="kw">&amp;&amp;</span> <span class="ex">mypy</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pre-commit</span> install         <span class="co"># run the checks on every commit</span></span></code></pre></div>
+<p>CI runs the suite on Linux and macOS across Python 3.10–3.13 (see <a href=".github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a>).</p>
+<h2 id="running-on-hpc">Running on HPC</h2>
+<p>The core is pure NumPy and thread-parallel through your BLAS/FFT; no
+MPI is required for a single node. See <a href="scripts/slurm_example.sh"><code>scripts/slurm_example.sh</code></a>
+for a batch template and <a href="docs/hpc.md"><code>docs/hpc.md</code></a> for tuning notes.</p>
+<h2 id="how-to-cite">How to cite</h2>
+<p>If you use this software in published work, <strong>please cite the
+accompanying notes</strong> <em>Bayesian statistics and thermal field
+theory</em> (D. Munshi) and this repository — see <a href="CITATION.cff"><code>CITATION.cff</code></a>.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>This software and the accompanying notes were developed while the
+author was supported by a research grant at <strong>Imperial College
+London</strong> <em>[grant name / reference number]</em>. Many of the
+examples and benchmarks were developed and tested on the
+<strong>Imperial College London high-performance computing (HPC)
+facility</strong>.</p>
+<h2 id="license">License</h2>
+<p>Copyright (c) 2026 Dipak Munshi. Released under the <strong>GNU
+General Public License v3.0 or later (GPL-3.0-or-later)</strong> — see
+<a href="LICENSE"><code>LICENSE</code></a>. The author (Dipak Munshi)
+retains the copyright; others may use, modify and redistribute the
+software, but <strong>any distributed derivative work must also be
+licensed under the GPL and provide its source</strong> (copyleft).
+Citation of the notes is requested for academic use.</p>
+</body>
+</html>

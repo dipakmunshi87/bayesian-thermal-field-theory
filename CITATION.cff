@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "thermalbayes: Bayesian inference of a field as a thermal field theory"
+abstract: >-
+  A matrix-free, n-dimensional Python package for Bayesian inference of Gaussian
+  random fields (Wiener filtering, evidence, empirical Bayes) and Langevin
+  sampling of interacting scalar field theories, companion to the notes
+  "Bayesian statistics and thermal field theory".
+type: software
+authors:
+  - family-names: Munshi
+    given-names: Dipak
+version: 0.2.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/dipakmunshi87/bayesian-thermal-field-theory"
+keywords:
+  - Bayesian inference
+  - Wiener filter
+  - Gaussian random field
+  - field theory
+  - Langevin dynamics
